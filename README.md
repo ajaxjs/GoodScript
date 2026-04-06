@@ -1,0 +1,2 @@
+# GoodScript
+Some good script
