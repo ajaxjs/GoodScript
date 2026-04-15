@@ -3,7 +3,6 @@ import pyaudio
 from queue import Queue
 from dashscope.audio.asr import Recognition, RecognitionCallback, RecognitionResult
 from config import get_timestamp
-from typing import Optional
 
 
 # ====================== 全局变量（STT + WS 广播） ======================

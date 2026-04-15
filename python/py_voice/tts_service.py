@@ -1,6 +1,6 @@
 import pyaudio
 from queue import Queue
-from dashscope.audio.tts_v2 import ResultCallback, AudioFormat
+from dashscope.audio.tts_v2 import ResultCallback
 from config import get_timestamp
 
 

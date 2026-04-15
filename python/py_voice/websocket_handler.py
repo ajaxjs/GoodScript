@@ -1,6 +1,5 @@
 import asyncio
 import json
-import threading
 from queue import Queue
 from datetime import datetime
 from fastapi import WebSocket, WebSocketDisconnect
@@ -73,6 +72,18 @@ async def websocket_endpoint(websocket: WebSocket):
         except asyncio.CancelledError:
             pass
 
+    # 初始化 SpeechSynthesizer
+    callback = TTSStreamCallback(audio_queue)
+    from dashscope.audio.tts_v2 import SpeechSynthesizer
+    from config import COSYVOICE_MODEL, VOICE, AUDIO_FORMAT
+    synthesizer = SpeechSynthesizer(
+        model=COSYVOICE_MODEL,
+        voice=VOICE,
+        format=AUDIO_FORMAT,
+        callback=callback,
+    )
+    print(get_timestamp(), "SpeechSynthesizer 初始化完成")
+
     forward_task = asyncio.create_task(forward_audio())
     hb_task = asyncio.create_task(heartbeat())
 
@@ -92,19 +103,20 @@ async def websocket_endpoint(websocket: WebSocket):
 
             print(get_timestamp(), f"收到文本 chunk（{len(text)} 字符）")
 
+            # 确保 synthesizer 存在
             if synthesizer is None:
-                print(get_timestamp(), "创建新的 SpeechSynthesizer")
+                print(get_timestamp(), "重新初始化 SpeechSynthesizer")
                 callback = TTSStreamCallback(audio_queue)
-                from dashscope.audio.tts_v2 import SpeechSynthesizer
-                from config import MODEL, VOICE, AUDIO_FORMAT
                 synthesizer = SpeechSynthesizer(
-                    model=MODEL,
+                    model=COSYVOICE_MODEL,
                     voice=VOICE,
                     format=AUDIO_FORMAT,
                     callback=callback,
                 )
 
+            # 流式调用 TTS
             synthesizer.streaming_call(text)
+            # 重置超时计时器
             reset_timeout()
 
     except WebSocketDisconnect:

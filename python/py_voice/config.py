@@ -12,7 +12,8 @@ dashscope.base_websocket_api_url = 'wss://dashscope.aliyuncs.com/api-ws/v1/infer
 if not dashscope.api_key:
     raise ValueError("请设置环境变量 DASHSCOPE_API_KEY，确保 API Key 已正确加载")
 
-MODEL = "cosyvoice-v3-flash"
+# ====================== 模型 ======================
+COSYVOICE_MODEL = "cosyvoice-v3-flash"
 VOICE = "longanyang"
 AUDIO_FORMAT = AudioFormat.PCM_22050HZ_MONO_16BIT
 

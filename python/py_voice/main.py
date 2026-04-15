@@ -8,7 +8,6 @@ from fastapi.responses import HTMLResponse
 from config import get_timestamp
 from wake_word_detector import run_wake_detector
 from websocket_handler import forward_stt
-import stt_service  # 导入以初始化全局变量
 
 
 # ====================== FastAPI Lifespan（启动/关闭管理） ======================
