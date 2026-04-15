@@ -112,8 +112,8 @@
             
             // 根据实际部署地址修改（本地开发用 ws://，生产用 wss://）
             const url = window.location.hostname === 'localhost' 
-                ? 'ws://localhost:8000/ws' 
-                : `ws://${window.location.host}/ws`;
+                ? 'ws://localhost:8000/tts' 
+                : `ws://${window.location.host}/tts`;
             
             ws = new WebSocket(url);
             ws.binaryType = 'arraybuffer';
@@ -121,7 +121,7 @@
             ws.onopen = () => {
                 statusDiv.textContent = '已连接';
                 statusDiv.className = 'status connected';
-                addLog('✅ WebSocket 已连接（/ws），心跳已启动');
+                addLog('✅ WebSocket 已连接（/tts），心跳已启动');
                 
                 // 前端心跳（每 20 秒），防止连接被闲置关闭
                 heartbeatInterval = setInterval(() => {
