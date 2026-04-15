@@ -4,6 +4,7 @@ import json
 import os
 from datetime import datetime
 from queue import Queue
+from config import get_timestamp
 
 import dashscope
 from dashscope.audio.tts_v2 import SpeechSynthesizer, ResultCallback, AudioFormat
@@ -24,8 +25,7 @@ AUDIO_FORMAT = AudioFormat.PCM_22050HZ_MONO_16BIT
 
 TIMEOUT_SECONDS = 20   # 比 23 秒提前一点，留缓冲
 
-def get_timestamp() -> str:
-    return datetime.now().strftime("[%Y-%m-%d %H:%M:%S.%f]")
+from config import get_timestamp
 
 
 # ====================== TTS 回调 ======================
